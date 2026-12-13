@@ -4,11 +4,11 @@ import { dispatchCustomEvent } from "../../scripts/custom-events.js";
 import { addProductToCart } from "../../scripts/cart-store.js";
 import { getEnvironmentValue, getHostname } from "../../scripts/utils.js";
 
-const AUTHOR_PRODUCT_DETAIL_ENDPOINT = "/graphql/execute.json/luma3/lumaProductDetails;";
-const PUBLISH_GRAPHQL_PROXY_ENDPOINT = "https://275323-918sangriatortoise.adobeioruntime.net/api/v1/web/dx-excshell-1/luma-fetch";
-const PUBLISH_PRODUCT_DETAIL_ENDPOINT_KEY = "lumaProductDetails";
-const AUTHOR_PRODUCTS_ENDPOINT = "/graphql/execute.json/luma3/lumaProductListByPath;";
-const PUBLISH_PRODUCTS_ENDPOINT_KEY = "lumaProductListByPath";
+const AUTHOR_PRODUCT_DETAIL_ENDPOINT = "/graphql/execute.json/dsn-eds-configuration/productDescriptionByPathAndSKU;";
+const PUBLISH_GRAPHQL_PROXY_ENDPOINT = "https://275323-edssitestatus-stage.adobeioruntime.net/api/v1/web/adobe-io-eds/fetch-product-information";
+const PUBLISH_PRODUCT_DETAIL_ENDPOINT_KEY = "productDescriptionByPathAndSKU";
+const AUTHOR_PRODUCTS_ENDPOINT = "/graphql/execute.json/dsn-eds-configuration/productsListByPath;";
+const PUBLISH_PRODUCTS_ENDPOINT_KEY = "productsListByPath";
 let productDetailAuthorBasePromise;
 let productDetailPublishEnvironmentPromise;
 
@@ -66,7 +66,7 @@ async function fetchProductDetail(path, sku, isAuthor) {
       },
     });
     const json = await resp.json();
-    const items = json?.data?.lumaProductsModelList?.items || [];
+    const items = json?.data?.productModelList?.items || [];
     return items.length > 0 ? items[0] : null;
   } catch (e) {
     // eslint-disable-next-line no-console
@@ -99,7 +99,7 @@ async function fetchAllProducts(path, isAuthor) {
       },
     });
     const json = await resp.json();
-    const items = json?.data?.lumaProductsModelList?.items || [];
+    const items = json?.data?.productModelList?.items || [];
     const filtered = items.filter((item) => item && item.sku);
     return filtered;
   } catch (e) {

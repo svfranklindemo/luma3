@@ -10,9 +10,9 @@ import {
   syncFallbackCart,
 } from "../../scripts/cart-store.js";
 
-const AUTHOR_PRODUCTS_ENDPOINT = "/graphql/execute.json/luma3/lumaProductListByPath;";
-const PUBLISH_GRAPHQL_PROXY_ENDPOINT = "https://275323-918sangriatortoise.adobeioruntime.net/api/v1/web/dx-excshell-1/luma-fetch";
-const PUBLISH_PRODUCTS_ENDPOINT_KEY = "lumaProductListByPath";
+const AUTHOR_PRODUCTS_ENDPOINT = "/graphql/execute.json/dsn-eds-configuration/productsListByPath;";
+const PUBLISH_GRAPHQL_PROXY_ENDPOINT = "https://275323-edssitestatus-stage.adobeioruntime.net/api/v1/web/adobe-io-eds/fetch-product-information";
+const PUBLISH_PRODUCTS_ENDPOINT_KEY = "productsListByPath";
 let cartAuthorBasePromise;
 let cartPublishEnvironmentPromise;
 
@@ -442,7 +442,7 @@ async function fetchAllProducts(path, isAuthor) {
       },
     });
     const json = await resp.json();
-    const items = json?.data?.lumaProductsModelList?.items || [];
+    const items = json?.data?.productModelList?.items || [];
     const filtered = items.filter((item) => item && item.sku);
     return filtered;
   } catch (e) {
