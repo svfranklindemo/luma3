@@ -114,6 +114,22 @@ export async function getEnvironmentValue() {
   }
 }
 
+const LEGACY_LUMA_PRODUCTS_PATH = '/content/dam/luma3/en/fragments/luma-products';
+const LUMA_PRODUCTS_PATH = '/content/dam/luma3/en/fragments/luma-common-cf-products';
+
+/**
+ * Maps the legacy luma-products CF folder (and its subfolders) to luma-common-cf-products.
+ * @param {string} path - Content fragment path
+ * @returns {string} Mapped path
+ */
+export function normalizeLumaProductsPath(path) {
+  if (typeof path !== 'string') return path;
+  if (path === LEGACY_LUMA_PRODUCTS_PATH || path.startsWith(`${LEGACY_LUMA_PRODUCTS_PATH}/`)) {
+    return `${LUMA_PRODUCTS_PATH}${path.slice(LEGACY_LUMA_PRODUCTS_PATH.length)}`;
+  }
+  return path;
+}
+
 /**
  * Fetch the dynamic media server name from placeholder
  * @description Fetches the dynamic media server URL from placeholder.

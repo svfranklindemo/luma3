@@ -1,6 +1,6 @@
 import { createLumaProductImagePicture, createOptimizedPicture, readBlockConfig } from "../../scripts/aem.js";
 import { isAuthorEnvironment } from "../../scripts/scripts.js";
-import { getEnvironmentValue, getHostname } from "../../scripts/utils.js";
+import { getEnvironmentValue, getHostname, normalizeLumaProductsPath } from "../../scripts/utils.js";
 import {
   getCartSnapshot,
   getEmptyCart,
@@ -432,8 +432,8 @@ async function fetchAllProducts(path, isAuthor) {
     const authorBase = await getCartAuthorBase();
     const environment = await getCartPublishEnvironment();
     const url = isAuthor
-      ? `${authorBase}${AUTHOR_PRODUCTS_ENDPOINT}_path=${path}`
-      : `${PUBLISH_GRAPHQL_PROXY_ENDPOINT}?endpoint=${PUBLISH_PRODUCTS_ENDPOINT_KEY}${environment ? `&environment=${environment}` : ''}&_path=${path}`;
+      ? `${authorBase}${AUTHOR_PRODUCTS_ENDPOINT}_path=${normalizeLumaProductsPath(path)}`
+      : `${PUBLISH_GRAPHQL_PROXY_ENDPOINT}?endpoint=${PUBLISH_PRODUCTS_ENDPOINT_KEY}${environment ? `&environment=${environment}` : ''}&_path=${normalizeLumaProductsPath(path)}`;
     const resp = await fetch(url, {
       method: "GET",
       headers: {
